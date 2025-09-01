@@ -1,0 +1,13 @@
+SELECT DISTINCT
+    c1.table_name,
+    c1.column_name as date_column,
+    c2.column_name as oper_id_column
+FROM information_schema.columns c1
+JOIN information_schema.columns c2 
+    ON c1.table_name = c2.table_name
+WHERE c1.table_schema = 'oims'
+  AND c2.table_schema = 'oims'
+  AND c1.column_name LIKE '%date%'
+  AND c2.column_name LIKE '%oper_id%'
+  AND c2.column_name != 'oper_id'
+;
